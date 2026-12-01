@@ -1,8 +1,19 @@
 import { Link } from 'react-router-dom'
 import styles from './PlayerList.module.css'
+import { useContext } from 'react'
+import { PlayerContext } from '../../context/PlayerContext'
 
-const PlayerList = ({teamArray, team, removePlayer}) => {
+const PlayerList = ({team}) => {
 
+  const {teamA,teamB, removePlayer} = useContext(PlayerContext)
+
+  let teamArray;
+
+  if(team === "A"){
+    teamArray = [...teamA];
+  } else {
+    teamArray = [...teamB];
+  }
     return(
     <div className={styles.team}>
             <h2>Lag {team}</h2>

@@ -1,8 +1,13 @@
-import { useState } from "react";
+import { useContext, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import styles from './PlayerForm.module.css';
+import { PlayerContext } from "../../context/PlayerContext";
 
-const PlayerForm = ({ teamA, teamB, addPlayer }) => {
+const PlayerForm = () => {
+
+    const {teamA,teamB, addPlayer} = useContext(PlayerContext)
+
+
       const [username, setUsername] = useState("");
       const [firstName, setFirstName] = useState("");
       const [lastName, setLastName] = useState("");

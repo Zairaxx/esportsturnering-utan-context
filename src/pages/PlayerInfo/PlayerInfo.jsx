@@ -1,11 +1,15 @@
 // PlayerInfo.jsx
 import { useParams, Link } from "react-router-dom";
 import styles from "./PlayerInfo.module.css";
+import { useContext } from "react";
+import { PlayerContext } from "../../context/PlayerContext";
 
-export default function PlayerInfo({ allPlayers }) {
+export default function PlayerInfo() {
+
+  const {teamA,teamB} = useContext(PlayerContext)
   const params = useParams();
 
-  const player = allPlayers.find((p) => p.username === params.username);
+  const player = [...teamA, ...teamB].find((p) => p.username === params.username);
 
   return (
     <div className={styles.container}>
